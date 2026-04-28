@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BiletUZ - avtobus biletlari</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">
+      <span class="brand-mark">B</span>
+      <span>BiletUZ</span>
+    </a>
+    <nav class="main-nav">
+      <a href="#search">Bron qilish</a>
+      <a href="#routes">Reyslar</a>
+      <button class="nav-button hidden" id="ticketsBtn" type="button">Mening biletlarim</button>
+      <a href="/admin/">Admin</a>
+    </nav>
+    <div class="auth-actions" id="authActions"></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">O'zbekiston bo'ylab onlayn chipta</p>
+        <h1>Avtobus biletini bir necha daqiqada bron qiling</h1>
+        <p class="hero-text">Yo'nalish, reys, o'rin va to'lov bir joyda. Bron qilingan o'rin darhol tizimda band bo'ladi.</p>
+        <div class="hero-actions">
+          <a class="primary-link" href="#search">Reys qidirish</a>
+          <button class="secondary-link" id="quickTicketsBtn" type="button">Biletlarim</button>
+        </div>
+      </div>
+      <div class="hero-panel" aria-label="Platforma ko'rsatkichlari">
+        <div>
+          <span id="heroRoutes">156</span>
+          <small>yo'nalish</small>
+        </div>
+        <div>
+          <span id="heroSchedules">3000+</span>
+          <small>reys</small>
+        </div>
+        <div>
+          <span>24/7</span>
+          <small>bron</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="search-section" id="search">
+      <form class="search-card" id="searchForm">
+        <label>
+          <span>Qayerdan</span>
+          <select id="fromCity" required></select>
+        </label>
+        <label>
+          <span>Qayerga</span>
+          <select id="toCity" required></select>
+        </label>
+        <label>
+          <span>Sana</span>
+          <input id="travelDate" type="date" required>
+        </label>
+        <button class="primary-button" type="submit">Reyslarni qidirish</button>
+      </form>
+    </section>
+
+    <section class="content-section" id="routes">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">Mavjud reyslar</p>
+          <h2 id="resultsTitle">Bugungi mashhur reyslar</h2>
+        </div>
+        <select id="sortSelect" aria-label="Saralash">
+          <option value="time">Vaqt bo'yicha</option>
+          <option value="price">Arzon narx</option>
+          <option value="seats">Bo'sh o'rinlar</option>
+        </select>
+      </div>
+      <div class="schedule-grid" id="scheduleGrid"></div>
+    </section>
+
+    <section class="content-section profile-section hidden" id="profileSection">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">Shaxsiy kabinet</p>
+          <h2>Profil va biletlar</h2>
+        </div>
+      </div>
+      <div class="profile-layout">
+        <form class="panel" id="profileForm">
+          <h3>Profil</h3>
+          <label><span>Ism</span><input id="profileFirstName" required></label>
+          <label><span>Familiya</span><input id="profileLastName" required></label>
+          <label><span>Email</span><input id="profileEmail" disabled></label>
+          <label><span>Telefon</span><input id="profilePhone" maxlength="9" required></label>
+          <button class="primary-button" type="submit">Saqlash</button>
+        </form>
+        <div class="panel">
+          <h3>Mening biletlarim</h3>
+          <div class="ticket-list" id="ticketList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <strong>BiletUZ</strong>
+      <p id="footerContacts">+998 71 123 45 67 · info@bilet.uz</p>
+    </div>
+  </footer>
+
+  <div class="modal hidden" id="authModal">
+    <div class="modal-card compact">
+      <button class="icon-button close-modal" data-close="authModal" type="button">x</button>
+      <div class="modal-tabs">
+        <button class="active" data-auth-tab="login" type="button">Kirish</button>
+        <button data-auth-tab="register" type="button">Ro'yxatdan o'tish</button>
+      </div>
+      <form id="loginForm" class="stack">
+        <label><span>Email</span><input id="loginEmail" type="email" required></label>
+        <label><span>Parol</span><input id="loginPassword" type="password" required></label>
+        <button class="primary-button" type="submit">Kirish</button>
+      </form>
+      <form id="registerForm" class="stack hidden">
+        <div class="two-col">
+          <label><span>Ism</span><input id="regFirstName" required></label>
+          <label><span>Familiya</span><input id="regLastName" required></label>
+        </div>
+        <label><span>Email</span><input id="regEmail" type="email" required></label>
+        <label><span>Telefon</span><input id="regPhone" maxlength="9" required></label>
+        <label><span>Parol</span><input id="regPassword" type="password" minlength="6" required></label>
+        <button class="primary-button" type="submit">Ro'yxatdan o'tish</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="bookingModal">
+    <div class="modal-card wide">
+      <button class="icon-button close-modal" data-close="bookingModal" type="button">x</button>
+      <div id="bookingContent"></div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

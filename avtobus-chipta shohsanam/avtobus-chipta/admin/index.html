@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BiletUZ Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <section class="login-screen" id="loginScreen">
+    <form class="login-card" id="adminLoginForm">
+      <div class="brand-row">
+        <span class="brand-mark">A</span>
+        <div>
+          <h1>Admin panel</h1>
+          <p>BiletUZ boshqaruvi</p>
+        </div>
+      </div>
+      <label><span>Login</span><input id="adminUsername" value="admin" required></label>
+      <label><span>Parol</span><input id="adminPassword" type="password" value="admin123" required></label>
+      <button class="primary-button" type="submit">Kirish</button>
+    </form>
+  </section>
+
+  <div class="app hidden" id="adminApp">
+    <aside class="sidebar">
+      <a class="admin-brand" href="/admin/"><span class="brand-mark">B</span><strong>BiletUZ</strong></a>
+      <nav id="adminNav">
+        <button class="active" data-section="dashboard" type="button">Dashboard</button>
+        <button data-section="bookings" type="button">Bronlar</button>
+        <button data-section="schedules" type="button">Reyslar</button>
+        <button data-section="routes" type="button">Yo'nalishlar</button>
+        <button data-section="buses" type="button">Avtobuslar</button>
+        <button data-section="users" type="button">Foydalanuvchilar</button>
+        <button data-section="payments" type="button">To'lovlar</button>
+        <button data-section="settings" type="button">Sozlamalar</button>
+      </nav>
+      <button class="logout-button" id="logoutBtn" type="button">Chiqish</button>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Boshqaruv paneli</p>
+          <h1 id="pageTitle">Dashboard</h1>
+        </div>
+        <div class="top-actions">
+          <a class="ghost-button" href="/" target="_blank">Sayt</a>
+          <button class="primary-button" id="refreshBtn" type="button">Yangilash</button>
+        </div>
+      </header>
+
+      <section class="section active" id="dashboard"></section>
+      <section class="section" id="bookings"></section>
+      <section class="section" id="schedules"></section>
+      <section class="section" id="routes"></section>
+      <section class="section" id="buses"></section>
+      <section class="section" id="users"></section>
+      <section class="section" id="payments"></section>
+      <section class="section" id="settings"></section>
+    </main>
+  </div>
+
+  <div class="modal hidden" id="modal">
+    <div class="modal-card">
+      <button class="icon-button" id="closeModalBtn" type="button">x</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+  <script src="/admin/admin.js"></script>
+</body>
+</html>

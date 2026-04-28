@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - BiletUZ</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="admin-style.css">
+</head>
+<body class="admin-body">
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-container">
+            <div class="login-card animate__animated animate__fadeIn">
+                <div class="text-center mb-4">
+                    <i class="fas fa-user-shield fa-3x text-primary mb-3"></i>
+                    <h2>Admin Panel</h2>
+                    <p class="text-muted">Tizimga kirish uchun ma'lumotlaringizni kiriting</p>
+                </div>
+                <form id="adminLoginForm">
+                    <div class="mb-3">
+                        <label class="form-label">Login</label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="fas fa-user"></i>
+                            </span>
+                            <input type="text" class="form-control" id="adminUsername" 
+                                   placeholder="Admin logini" required>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label">Parol</label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="fas fa-lock"></i>
+                            </span>
+                            <input type="password" class="form-control" id="adminPassword" 
+                                   placeholder="Parol" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 py-2">
+                        <i class="fas fa-sign-in-alt me-2"></i> Kirish
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div id="adminPanel" class="d-none">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <a href="#" class="sidebar-brand">
+                    <i class="fas fa-user-shield"></i>
+                    <span>Admin Panel</span>
+                </a>
+                <button class="sidebar-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            <ul class="sidebar-nav">
+                <li class="nav-item active">
+                    <a href="#dashboard" onclick="showSection('dashboard')">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#bookings" onclick="showSection('bookings')">
+                        <i class="fas fa-ticket-alt"></i>
+                        <span>Bronlar</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#schedules" onclick="showSection('schedules')">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Reyslar</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#routes" onclick="showSection('routes')">
+                        <i class="fas fa-route"></i>
+                        <span>Yo'nalishlar</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#buses" onclick="showSection('buses')">
+                        <i class="fas fa-bus"></i>
+                        <span>Avtobuslar</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#users" onclick="showSection('users')">
+                        <i class="fas fa-users"></i>
+                        <span>Foydalanuvchilar</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#payments" onclick="showSection('payments')">
+                        <i class="fas fa-credit-card"></i>
+                        <span>To'lovlar</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#settings" onclick="showSection('settings')">
+                        <i class="fas fa-cog"></i>
+                        <span>Sozlamalar</span>
+                    </a>
+                </li>
+                <li class="nav-item logout-item">
+                    <a href="#" onclick="adminLogout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Chiqish</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <div class="d-flex justify-content-between align-items-center w-100">
+                    <h1 id="pageTitle" class="page-title">Dashboard</h1>
+                    <div class="top-bar-actions">
+                        <button class="btn btn-light me-2" onclick="refreshData()">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                        <div class="dropdown">
+                            <button class="btn btn-light dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                <i class="fas fa-user-circle me-2"></i>
+                                Admin
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a class="dropdown-item" href="#" onclick="adminLogout()">
+                                        <i class="fas fa-sign-out-alt me-2"></i> Chiqish
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Sections -->
+            <div class="content-wrapper">
+                <!-- Dashboard -->
+                <section id="dashboard" class="content-section active">
+                    <div class="row mb-4">
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="stat-card bg-primary">
+                                <div class="stat-icon">
+                                    <i class="fas fa-ticket-alt"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3 id="totalBookings">0</h3>
+                                    <p>Jami bronlar</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="stat-card bg-success">
+                                <div class="stat-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3 id="totalUsers">0</h3>
+                                    <p>Foydalanuvchilar</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="stat-card bg-warning">
+                                <div class="stat-icon">
+                                    <i class="fas fa-money-bill-wave"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3 id="totalRevenue">0</h3>
+                                    <p>Jami daromad</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="stat-card bg-info">
+                                <div class="stat-icon">
+                                    <i class="fas fa-bus"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3 id="activeBuses">0</h3>
+                                    <p>Faol avtobuslar</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-8 mb-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">So'nggi bronlar</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table class="table table-hover">
+                                            <thead>
+                                                <tr>
+                                                    <th>ID</th>
+                                                    <th>Yo'lovchi</th>
+                                                    <th>Yo'nalish</th>
+                                                    <th>Sana</th>
+                                                    <th>Holati</th>
+                                                    <th>Harakat</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="recentBookings"></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 mb-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">Statistika</h5>
+                                </div>
+                                <div class="card-body">
+                                    <canvas id="statsChart" height="250"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Bookings -->
+                <section id="bookings" class="content-section">
+                    <div class="section-header">
+                        <h2>Bronlar</h2>
+                        <button class="btn btn-primary" onclick="showAddBookingModal()">
+                            <i class="fas fa-plus me-2"></i> Yangi bron
+                        </button>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-hover" id="bookingsTable">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Yo'lovchi</th>
+                                            <th>Yo'nalish</th>
+                                            <th>O'rin</th>
+                                            <th>Summa</th>
+                                            <th>Sana</th>
+                                            <th>Holati</th>
+                                            <th>Harakatlar</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Schedules -->
+                <section id="schedules" class="content-section">
+                    <div class="section-header">
+                        <h2>Reyslar</h2>
+                        <button class="btn btn-primary" onclick="showAddScheduleModal()">
+                            <i class="fas fa-plus me-2"></i> Yangi reys
+                        </button>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-hover" id="schedulesTable">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Yo'nalish</th>
+                                            <th>Avtobus</th>
+                                            <th>Ketish vaqti</th>
+                                            <th>Narx</th>
+                                            <th>Bo'sh o'rin</th>
+                                            <th>Harakatlar</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Routes -->
+                <section id="routes" class="content-section">
+                    <div class="section-header">
+                        <h2>Yo'nalishlar</h2>
+                        <button class="btn btn-primary" onclick="showAddRouteModal()">
+                            <i class="fas fa-plus me-2"></i> Yangi yo'nalish
+                        </button>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-hover" id="routesTable">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Qayerdan</th>
+                                            <th>Qayerga</th>
+                                            <th>Masofa</th>
+                                            <th>Vaqt</th>
+                                            <th>Narx</th>
+                                            <th>Harakatlar</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Buses -->
+                <section id="buses" class="content-section">
+                    <div class="section-header">
+                        <h2>Avtobuslar</h2>
+                        <button class="btn btn-primary" onclick="showAddBusModal()">
+                            <i class="fas fa-plus me-2"></i> Yangi avtobus
+                        </button>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-hover" id="busesTable">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Raqami</th>
+                                            <th>Nomi</th>
+                                            <th>O'rinlar</th>
+                                            <th>Turi</th>
+                                            <th>Harakatlar</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Users -->
+                <section id="users" class="content-section">
+                    <div class="section-header">
+                        <h2>Foydalanuvchilar</h2>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-hover" id="usersTable">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Ism</th>
+                                            <th>Email</th>
+                                            <th>Telefon</th>
+                                            <th>Ro'yxat sanasi</th>
+                                            <th>Bronlar</th>
+                                            <th>Harakatlar</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Payments -->
+                <section id="payments" class="content-section">
+                    <div class="section-header">
+                        <h2>To'lovlar</h2>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-hover" id="paymentsTable">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Bilet №</th>
+                                            <th>Summa</th>
+                                            <th>Usul</th>
+                                            <th>Sana</th>
+                                            <th>Holati</th>
+                                            <th>Harakatlar</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Settings -->
+                <section id="settings" class="content-section">
+                    <div class="section-header">
+                        <h2>Sozlamalar</h2>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                            <form id="adminSettingsForm">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Admin login</label>
+                                        <input type="text" class="form-control" id="adminLoginInput" 
+                                               value="admin" readonly>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Yangi parol</label>
+                                        <input type="password" class="form-control" id="adminNewPassword" 
+                                               placeholder="Parolni o'zgartirish uchun">
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label">Sayt nomi</label>
+                                        <input type="text" class="form-control" value="BiletUZ">
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label">Telefon raqam</label>
+                                        <input type="text" class="form-control" value="+998 71 123 45 67">
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label">Email</label>
+                                        <input type="email" class="form-control" value="info@bilet.uz">
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fas fa-save me-2"></i> Saqlash
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal fade" id="addModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle">Qo'shish</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="modalBody">
+                    <!-- Content will be loaded dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="database.js"></script>
+    <script src="admin-script.js"></script>
+</body>
+</html>
